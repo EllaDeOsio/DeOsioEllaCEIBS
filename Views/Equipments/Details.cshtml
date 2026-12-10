@@ -1,0 +1,59 @@
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Equipment Details"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">@Model.ItemName</h4>
+                @if (Model.IsOperational) { <span class="badge bg-success">Operational</span> }
+                else { <span class="badge bg-danger">Under Repair</span> }
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.AssetTag)</dt><dd class="col-sm-8"><span class="badge bg-dark">@Model.AssetTag</span></dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Brand)</dt><dd class="col-sm-8">@Model.Brand</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CategoryId)</dt><dd class="col-sm-8">@Model.Category?.Name</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.UnitCost)</dt><dd class="col-sm-8">&#8369;@Model.UnitCost.ToString("N2")</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.TotalQuantity)</dt><dd class="col-sm-8">@Model.TotalQuantity</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.AvailableStock)</dt><dd class="col-sm-8">@Model.AvailableStock</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DateAcquired)</dt><dd class="col-sm-8">@Model.DateAcquired.ToString("yyyy-MM-dd")</dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Borrow History</strong></div>
+            <div class="card-body p-0">
+                @if (!Model.BorrowRecords.Any())
+                {
+                    <p class="p-3 mb-0 text-muted">This item has never been borrowed.</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-striped mb-0">
+                        <thead><tr><th>Borrower</th><th>Qty</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody>
+                        @foreach (var r in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+                        {
+                            <tr>
+                                <td>@r.Borrower?.FullName</td>
+                                <td>@r.Quantity</td>
+                                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    @if (r.IsReturned) { <span class="badge bg-success">Returned</span> }
+                                    else { <span class="badge bg-warning text-dark">Borrowed</span> }
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

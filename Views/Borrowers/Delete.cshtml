@@ -1,0 +1,22 @@
+@model InventoryMvcApp.Models.Borrower
+@{ ViewData["Title"] = "Delete Borrower"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white"><h4 class="mb-0">Delete Borrower</h4></div>
+            <div class="card-body">
+                <p>Are you sure you want to delete <strong>@Model.FullName</strong> (@Model.IdNumber)?</p>
+                @if (Model.BorrowRecords.Any())
+                {
+                    <div class="alert alert-warning">This borrower has @Model.BorrowRecords.Count borrow record(s) and cannot be deleted.</div>
+                }
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
